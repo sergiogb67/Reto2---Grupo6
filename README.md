@@ -7,8 +7,8 @@ Descripción de nuestro proyecto y su finalidad.
 
 ## Equipo
 - Sergio
-- Nombre del integrante 2
-- Nombre del integrante 3
+- Beñat
+- Hegoi
 
 ## Tecnologías
 - Java
