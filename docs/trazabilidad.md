@@ -1,16 +1,16 @@
 # Trazabilidad de una funcionalidad
 
 <!-- LAB 05: elegid una funcionalidad completa del RETO y usad nombres reales
-     que existan en el código, la base de datos y la web. El ejemplo es orientativo. -->
+     que existan en el código, la base de datos y la web. -->
 
-**Funcionalidad:** <registro de un nuevo usuario>
+**Funcionalidad:** registro y consulta de voluntarios y misiones de rescate
 
-| Capa | Elemento | Detalle |
-| --- | --- | --- |
-| Web | `<registro.html>` | <Formulario con nombre, email y contraseña> |
-| Java | `<UsuarioService.registrar(Usuario)>` | <Valida los datos y llama a UsuarioDAO.insertar> |
-| BBDD | tabla `<usuario>` | <Columnas nombre, email (UNIQUE), fecha_alta> |
+| Capa | Elemento                                                               | Detalle                                                                                                                       |
+| ---- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Web  | `inicio.html` / `Las Misiones.html` / `DonarAhora.html`                | Enlaces del menú `.opciones` y tarjetas `.Noticia` que permiten acceder a la información de las misiones y recursos del buque |
+| Java | `Usuario.java`, `Mision.java`, `Reto.java` (`programacion/src/reto/`)  | Clases del paquete `reto` encargadas de estructurar y gestionar los datos de usuarios y misiones                              |
+| BBDD | tablas `voluntario`, `ruta`, `voluntario_ruta`, `rescate`, `rescatado` | Esquema `gestion_rescates` en MySQL con claves primarias (`PK`), foráneas (`FK`) y restricciones de integridad                |
 
 ## Recorrido
 
-<En 3-4 frases: qué pasa desde que la persona usa la web hasta que el dato queda guardado, y qué ocurre si algo falla. Ejemplo: el formulario envía los datos, la clase los valida y los inserta; si el email ya existe, la restricción UNIQUE lo impide y se muestra un error.>
+El usuario navega desde la interfaz web (estilizada con `RETO.css` y organizada mediante el menú `.opciones`) hacia la sección de misiones o información de rescate. En la capa de aplicación, las clases del paquete `reto` (`Usuario.java`, `Mision.java` y `Reto.java`) gestionan la lógica y los datos del sistema. Finalmente, la información persistente se apoya en las tablas `voluntario`, `ruta` y la intermedia `voluntario_ruta` de MySQL; si falta algún dato obligatorio o se intenta duplicar o romper una relación, las restricciones y claves foráneas impiden el guardado inconsistente.
